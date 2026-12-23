@@ -61,9 +61,10 @@
     { t: 'Aapki videos mein kya kabhi nahi hona chahiye?', hint: 'Jitne chahein, utne chuniye.', parts: [
       { id: 'never', col: 'Never use', max: 9, look: 'chips', opts: [['Tez music'], ['Bahut saare emojis'], ['Chamakta hua text'], ['Chehre par zoom'], ['Darane wali baatein'], ['Pakka ilaaj ka vaada'], ['Doosron ki stock photos'], ['Bahut saare rang'], ['Sab theek hai', null, true]] },
       { id: 'neverOther', col: 'Never use: other', text: 'Aur kuch?', small: 'Chahein to', max: 200 }] },
-    { t: 'Do chhoti baatein aur', hint: 'Dono aapki marzi par hain. Seedha aage bhi badh sakte hain.', extra: true, parts: [
+    { t: 'Teen chhoti baatein aur', hint: 'Teeno aapki marzi par hain. Seedha aage bhi badh sakte hain.', extra: true, parts: [
       { id: 'reel', col: 'Reel they like', text: 'Koi reel jiski editing aapko pasand ho', small: 'Link paste kijiye', ph: 'https://', max: 300 },
-      { id: 'permission', col: 'OK to show as example', label: 'Aapki reel post hone ke baad, kya hum uska link doosre creators ko dikha sakte hain?', soft: true, max: 1, look: 'chips', opts: [['Haan, dikha sakte hain'], ['Nahi'], ['Baad mein bataungi']] }] }
+      { id: 'permission', col: 'OK to show as example', label: 'Aapki reel post hone ke baad, kya hum uska link doosre creators ko dikha sakte hain?', soft: true, max: 1, look: 'chips', opts: [['Haan, dikha sakte hain'], ['Nahi'], ['Baad mein bataungi']] },
+      { id: 'more', col: 'Anything else', text: 'Kuch aur batana chahein?', small: 'Jo bhi mann mein ho, yahan likh dijiye', long: true, max: 1000 }] }
   ];
   const COUNT = 12, REVIEW = Q.length + 1, THANKS = REVIEW + 1; // 0 is the opening screen
 
@@ -174,7 +175,7 @@
 
   function part(p, q, refresh) {
     if (p.text) {
-      const id = 'f-' + p.id, input = h('input', { id, type: 'text', maxlength: p.max || 120, placeholder: p.ph, autocomplete: 'off' });
+      const id = 'f-' + p.id, input = h(p.long ? 'textarea' : 'input', { id, type: p.long ? undefined : 'text', rows: p.long ? 4 : undefined, maxlength: p.max || 120, placeholder: p.ph, autocomplete: 'off' });
       input.value = s.a[p.id] || '';
       input.addEventListener('input', () => { s.a[p.id] = input.value; save(); say(''); if (p.id === 'name') $('phoneSlot').replaceChildren(phone()); });
       const box = h('div', { class: 'field' }, input);
@@ -247,7 +248,7 @@
     }));
     return out;
   }
-  const NAMES = { topics: 'Vishay', topicsOther: 'Aur vishay', audience: 'Dekhne wale', feel: 'Aapka andaaz', version: 'Pasandida version', liked: 'Achha laga', change: 'Badalna hai', palette: 'Rang', paletteOwn: 'Aapke rang', letters: 'Title ke akshar', captions: 'Captions', visuals: 'Tasveerein', shlok: 'Shlok', pace: 'Raftaar', music: 'Music', name: 'Naam', handle: 'Channel', ending: 'Video ka ant', never: 'Kabhi nahi', neverOther: 'Yeh bhi nahi', reel: 'Pasand ki reel', permission: 'Example ke liye' };
+  const NAMES = { topics: 'Vishay', topicsOther: 'Aur vishay', audience: 'Dekhne wale', feel: 'Aapka andaaz', version: 'Pasandida version', liked: 'Achha laga', change: 'Badalna hai', palette: 'Rang', paletteOwn: 'Aapke rang', letters: 'Title ke akshar', captions: 'Captions', visuals: 'Tasveerein', shlok: 'Shlok', pace: 'Raftaar', music: 'Music', name: 'Naam', handle: 'Channel', ending: 'Video ka ant', never: 'Kabhi nahi', neverOther: 'Yeh bhi nahi', reel: 'Pasand ki reel', permission: 'Example ke liye', more: 'Aur baat' };
 
   function review() {
     const rows = shown().map(r => h('div', { class: 'item' }, h('div', {}, h('dt', {}, NAMES[r.p.id]), h('dd', {}, r.t)),
