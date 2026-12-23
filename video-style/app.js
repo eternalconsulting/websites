@@ -28,39 +28,52 @@
   const VISUAL_ART = { 'Haath ki drawing': 'drawing', 'Asli photo aur video': 'photo', 'Purana granth': 'granth', 'Saaf icons': 'icons' };
   const CHANGE = ['Colours', 'Captions', 'Shlok', 'Photo aur drawing', 'Speed', 'Music'];
 
+  /* An optional box under the fixed options. Writing here counts as an answer. */
+  const write = (of, col, ph, when) => ({ id: of + 'Words', of, col: col + ': own words', text: 'Apne shabdon mein', small: 'Chahein to', ph: 'Jaise: ' + ph, long: true, max: 400, alt: true, when });
+
   const Q = [
     { t: 'Aapki videos zyadatar kis baare mein hoti hain?', parts: [
       { id: 'topics', col: 'Topics', max: 3, look: 'tiles', opts: [['Khaan-paan', 'khana'], ['Skin aur baal', 'skin'], ['Digestion', 'pet'], ['Mahila swasthya', 'kamal'], ['Dincharya', 'suraj'], ['Jadi-booti', 'buti'], ['Shlok aur granth', 'granth'], ['Kuch aur', 'likho']] },
       { id: 'topicsOther', col: 'Topics: other', text: 'Kis baare mein?', need: true, when: a => has(a.topics, 'Kuch aur') }] },
     { t: 'Aapki videos zyadatar kaun dekhta hai?', parts: [
-      { id: 'audience', col: 'Audience', max: 2, look: 'tiles', opts: [['Mere patients', 'mareez'], ['Young log', 'yuva'], ['Parents aur parivar', 'parivar'], ['Bade-buzurg', 'bade'], ['Ayurveda students', 'chhatra'], ['Pata nahi', 'pata', true]] }] },
+      { id: 'audience', col: 'Audience', max: 2, look: 'tiles', opts: [['Mere patients', 'mareez'], ['Young log', 'yuva'], ['Parents aur parivar', 'parivar'], ['Bade-buzurg', 'bade'], ['Ayurveda students', 'chhatra'], ['Pata nahi', 'pata', true]] },
+      write('audience', 'Audience', 'nayi maayein')] },
     { t: 'Videos mein aap kaise lagna chahenge?', parts: [
-      { id: 'feel', col: 'Personality', max: 2, look: 'tiles', opts: [['Bharosemand doctor', 'doctor'], ['Khayal rakhne wale dost', 'dost'], ['Shaant guru', 'guru'], ['Energetic teacher', 'teacher'], ['Modern expert', 'modern']] }] },
+      { id: 'feel', col: 'Personality', max: 2, look: 'tiles', opts: [['Bharosemand doctor', 'doctor'], ['Khayal rakhne wale dost', 'dost'], ['Shaant guru', 'guru'], ['Energetic teacher', 'teacher'], ['Modern expert', 'modern']] },
+      write('feel', 'Personality', 'ghar ke bade jaisa apnapan')] },
     { t: 'Teen versions mein se kaunsa sabse achha laga?', hint: 'Wahi teen videos jo aapko WhatsApp par bheji hain.', parts: [
       { id: 'version', col: 'Favourite version', max: 1, look: 'tiles tall', opts: [['1 · Gulabi', 'v1'], ['2 · Kaagaz wala', 'v2'], ['3 · Maroon', 'v3'], ['Abhi dekhe nahi', 'vNa']] },
       { id: 'liked', col: 'Liked in it', label: 'Usmein kya achha laga?', soft: true, max: 6, look: 'chips', opts: CHANGE.map(x => [x]), clash: 'change', when: seenOne },
-      { id: 'change', col: 'Change in it', label: 'Aur kya badalna chahiye?', soft: true, max: 6, look: 'chips', opts: CHANGE.map(x => [x]), clash: 'liked', when: seenOne }] },
+      { id: 'change', col: 'Change in it', label: 'Aur kya badalna chahiye?', soft: true, max: 6, look: 'chips', opts: CHANGE.map(x => [x]), clash: 'liked', when: seenOne },
+      write('version', 'Favourite version', '2 ka title, 3 ki photos')] },
     { t: 'Kaunse rang aapke lagte hain?', hint: 'Chuniye aur phone mein dekhiye.', parts: [
       { id: 'palette', col: 'Colours', max: 1, look: 'tiles', opts: Object.keys(PALETTES).map(n => [n, { heaps: [PALETTES[n].bg, PALETTES[n].acc, PALETTES[n].card, PALETTES[n].ink] }]).concat([['Mere apne colours', 'likho']]) },
-      { id: 'paletteOwn', col: 'Colours: own', text: 'Kaunse colours?', ph: 'Jaise: hara aur safed', need: true, when: a => has(a.palette, 'Mere apne colours') }] },
+      { id: 'paletteOwn', col: 'Colours: own', text: 'Kaunse colours?', ph: 'Jaise: hara aur safed', need: true, when: a => has(a.palette, 'Mere apne colours') },
+      write('palette', 'Colours', 'thoda halka hara', a => !has(a.palette, 'Mere apne colours'))] },
     { t: 'Title ke akshar kaise hon?', parts: [
-      { id: 'letters', col: 'Title letters', max: 1, look: 'rows', opts: Object.keys(LETTERS).map(n => [n, { sample: 'दूध और फल?', font: LETTERS[n] }]) }] },
+      { id: 'letters', col: 'Title letters', max: 1, look: 'rows', opts: Object.keys(LETTERS).map(n => [n, { sample: 'दूध और फल?', font: LETTERS[n] }]) },
+      write('letters', 'Title letters', 'akshar thode mote hon')] },
     { t: 'Neeche captions kis bhasha mein hon?', parts: [
-      { id: 'captions', col: 'Caption language', max: 1, look: 'rows', opts: Object.keys(CAPTIONS).map(n => [n, { cap: CAPTIONS[n] }]) }] },
+      { id: 'captions', col: 'Caption language', max: 1, look: 'rows', opts: Object.keys(CAPTIONS).map(n => [n, { cap: CAPTIONS[n] }]) },
+      write('captions', 'Caption language', 'mushkil shabd Hindi mein')] },
     { t: 'Video mein kaisi tasveerein aayein?', parts: [
-      { id: 'visuals', col: 'Visual style', max: 2, look: 'tiles', opts: Object.keys(VISUAL_ART).map(n => [n, VISUAL_ART[n]]) }] },
+      { id: 'visuals', col: 'Visual style', max: 2, look: 'tiles', opts: Object.keys(VISUAL_ART).map(n => [n, VISUAL_ART[n]]) },
+      write('visuals', 'Visual style', 'meri clinic ki photos')] },
     { t: 'Jab aap shlok bolein, to screen par kya dikhe?', parts: [
-      { id: 'shlok', col: 'Shlok display', max: 1, look: 'tiles', opts: [['Shlok, matlab aur granth ka naam', 'shlokFull'], ['Sirf aasaan matlab', 'shlokMatlab'], ['Main shlok kam bolti hoon', 'shlokKam']] }] },
+      { id: 'shlok', col: 'Shlok display', max: 1, look: 'tiles', opts: [['Shlok, matlab aur granth ka naam', 'shlokFull'], ['Sirf aasaan matlab', 'shlokMatlab'], ['Main shlok kam bolti hoon', 'shlokKam']] },
+      write('shlok', 'Shlok display', 'shlok bada, matlab chhota')] },
     { t: 'Video ki raftaar aur music?', parts: [
       { id: 'pace', col: 'Pace', label: 'Raftaar', max: 1, look: 'three', opts: [['Shaant', 'dheere'], ['Beech ki', 'beech'], ['Josh wali', 'josh']] },
-      { id: 'music', col: 'Music', label: 'Music', max: 1, look: 'tiles', opts: [['Bansuri aur sitar', 'bansuri'], ['Halka piano', 'piano'], ['Modern beat', 'beat'], ['Music nahi', 'chup']] }] },
+      { id: 'music', col: 'Music', label: 'Music', max: 1, look: 'tiles', opts: [['Bansuri aur sitar', 'bansuri'], ['Halka piano', 'piano'], ['Modern beat', 'beat'], ['Music nahi', 'chup']] },
+      write('music', 'Pace and music', 'shuru mein tez, phir shaant')] },
     { t: 'Aapka naam, aur video ka ant', parts: [
       { id: 'name', col: 'Name on video', text: 'Video par naam kaise likhein?', ph: 'Jaise: Dr. Asha Sharma, BAMS', need: true, max: 60 },
       { id: 'handle', col: 'Handle', text: 'Instagram ya YouTube ka naam', small: 'Dikhana ho to', ph: '@aapka_naam', max: 60 },
-      { id: 'ending', col: 'Ending', label: 'Video ke ant mein kya kahein?', max: 2, look: 'tiles', opts: [['Follow ya subscribe karein', 'follow'], ['Save aur share karein', 'save'], ['Comment mein poochhein', 'comment'], ['Appointment lein', 'book']] }] },
+      { id: 'ending', col: 'Ending', label: 'Video ke ant mein kya kahein?', max: 2, look: 'tiles', opts: [['Follow ya subscribe karein', 'follow'], ['Save aur share karein', 'save'], ['Comment mein poochhein', 'comment'], ['Appointment lein', 'book']] },
+      write('ending', 'Ending', 'WhatsApp number dikhayein')] },
     { t: 'Aapki videos mein kya kabhi nahi hona chahiye?', hint: 'Jitne chahein, utne chuniye.', parts: [
       { id: 'never', col: 'Never use', max: 9, look: 'chips', opts: [['Tez music'], ['Bahut saare emojis'], ['Chamakta hua text'], ['Chehre par zoom'], ['Darane wali baatein'], ['Pakka ilaaj ka vaada'], ['Doosron ki stock photos'], ['Bahut saare rang'], ['Sab theek hai', null, true]] },
-      { id: 'neverOther', col: 'Never use: other', text: 'Aur kuch?', small: 'Chahein to', max: 200 }] },
+      { id: 'neverOther', col: 'Never use: other', text: 'Apne shabdon mein', small: 'Chahein to', ph: 'Jaise: screen par bahut saara text', long: true, max: 400, of: 'never', alt: true }] },
     { t: 'Teen chhoti baatein aur', hint: 'Teeno aapki marzi par hain. Seedha aage bhi badh sakte hain.', extra: true, parts: [
       { id: 'reel', col: 'Reel they like', text: 'Koi reel jiski editing aapko pasand ho', small: 'Link paste kijiye', ph: 'https://', max: 300 },
       { id: 'permission', col: 'OK to show as example', label: 'Aapki reel post hone ke baad, kya hum uska link doosre creators ko dikha sakte hain?', soft: true, max: 1, look: 'chips', opts: [['Haan, dikha sakte hain'], ['Nahi'], ['Baad mein bataungi']] },
@@ -175,12 +188,19 @@
 
   function part(p, q, refresh) {
     if (p.text) {
-      const id = 'f-' + p.id, input = h(p.long ? 'textarea' : 'input', { id, type: p.long ? undefined : 'text', rows: p.long ? 4 : undefined, maxlength: p.max || 120, placeholder: p.ph, autocomplete: 'off' });
+      const id = 'f-' + p.id, shut = p.alt && !(s.a[p.id] || '').trim(), input = h(p.long ? 'textarea' : 'input', { id, type: p.long ? undefined : 'text', rows: p.alt ? 2 : p.long ? 4 : undefined, maxlength: p.max || 120, placeholder: p.ph, autocomplete: 'off' });
       input.value = s.a[p.id] || '';
       input.addEventListener('input', () => { s.a[p.id] = input.value; save(); say(''); if (p.id === 'name') $('phoneSlot').replaceChildren(phone()); });
       const box = h('div', { class: 'field' }, input);
       Sketch.frame(box, { seed: 9 });
-      return h('div', { class: 'part' }, h('label', { class: 'label', for: id }, p.text, p.small ? h('small', {}, p.small) : null), box);
+      const label = h('label', { class: 'label', for: id }, p.text, p.small ? h('small', {}, p.small) : null);
+      if (!shut) return h('div', { class: 'part' }, label, box);
+      label.hidden = box.hidden = true;
+      const open = h('button', { type: 'button', class: 'write', on: { click: () => {
+        open.hidden = true; label.hidden = box.hidden = false;
+        input.focus(); label.parentNode.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+      } } }, Sketch.art('likho'), 'Apne shabdon mein likhein');
+      return h('div', { class: 'part' }, open, label, box);
     }
     const tip = countHint(p);
     return h('fieldset', { class: 'part' },
@@ -209,12 +229,13 @@
   const bar = (m, a, b) => h('div', { class: 'bar' }, m, h('div', { class: 'row' }, a, b));
 
   function next() {
-    const q = Q[s.i - 1];
+    const q = Q[s.i - 1], alt = q.parts.find(p => p.alt && (!p.when || p.when(s.a)));
+    const wrote = alt && (s.a[alt.id] || '').trim();
     for (const p of q.parts) {
-      if ((p.when && !p.when(s.a)) || p.soft) continue;
+      if ((p.when && !p.when(s.a)) || p.soft || (wrote && !p.text)) continue;
       const v = s.a[p.id], empty = Array.isArray(v) ? !v.length : !(v || '').trim();
       if (!empty || (p.text && !p.need)) continue;
-      say(p.text ? 'Yahan kuch likh dijiye.' : p.label ? `"${p.label}" mein ek chuniye.` : 'Ek option chuniye.');
+      say(p.text ? 'Yahan kuch likh dijiye.' : p.label ? `"${p.label}" mein ek chuniye.` : alt ? 'Ek option chuniye, ya apne shabdon mein likhiye.' : 'Ek option chuniye.');
       const f = p.text ? $('f-' + p.id) : sheet.querySelector(`[name="${p.id}"]`);
       if (f) { f.focus({ preventScroll: true }); f.closest('.part').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }
       return;
@@ -232,7 +253,7 @@
     sheet.replaceChildren(
       h('div', { class: 'body enter' },
         h('h1', { tabindex: '-1' }, 'Aapki videos ka apna style'),
-        h('p', { class: 'lede' }, `${COUNT} chhote sawaal hain. Zyadatar mein bas tap karna hai, aur aapki pasand saath-saath dikhti jayegi.`),
+        h('p', { class: 'lede' }, `${COUNT} chhote sawaal hain. Bas tap kijiye, ya chahein to apne shabdon mein likhiye. Aapki pasand saath-saath dikhti jayegi.`),
         h('p', { class: 'small' }, 'Lagbhag 5 minute lagenge. Beech mein band ho jaye to jawab isi phone mein bache rahenge.')),
       bar(h('p', { class: 'msg' }), back ? btn('Shuru se', 'quiet', () => { s = { i: 0, a: {}, id: '', far: 0 }; s.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); go(1); }) : null,
         btn(back ? 'Jahan chhoda tha, wahin se' : 'Shuru karein', 'main', () => go(back ? Math.min(s.far + 1, REVIEW) : 1))));
@@ -248,11 +269,13 @@
     }));
     return out;
   }
-  const NAMES = { topics: 'Vishay', topicsOther: 'Aur vishay', audience: 'Dekhne wale', feel: 'Aapka andaaz', version: 'Pasandida version', liked: 'Achha laga', change: 'Badalna hai', palette: 'Rang', paletteOwn: 'Aapke rang', letters: 'Title ke akshar', captions: 'Captions', visuals: 'Tasveerein', shlok: 'Shlok', pace: 'Raftaar', music: 'Music', name: 'Naam', handle: 'Channel', ending: 'Video ka ant', never: 'Kabhi nahi', neverOther: 'Yeh bhi nahi', reel: 'Pasand ki reel', permission: 'Example ke liye', more: 'Aur baat' };
+  const NAMES = { topics: 'Vishay', topicsOther: 'Aur vishay', audience: 'Dekhne wale', feel: 'Aapka andaaz', version: 'Pasandida version', liked: 'Achha laga', change: 'Badalna hai', palette: 'Rang', paletteOwn: 'Aapke rang', letters: 'Title ke akshar', captions: 'Captions', visuals: 'Tasveerein', shlok: 'Shlok', pace: 'Raftaar', music: 'Music', name: 'Naam', handle: 'Channel', ending: 'Video ka ant', never: 'Kabhi nahi', reel: 'Pasand ki reel', permission: 'Example ke liye', more: 'Aur baat' };
+
+  const nameOf = p => p.of ? NAMES[p.of] + ' (aapke shabd)' : NAMES[p.id];
 
   function review() {
-    const rows = shown().map(r => h('div', { class: 'item' }, h('div', {}, h('dt', {}, NAMES[r.p.id]), h('dd', {}, r.t)),
-      h('button', { type: 'button', class: 'edit', 'aria-label': NAMES[r.p.id] + ' badlein', on: { click: () => { s.edit = true; go(r.k + 1); } } }, 'Badlein')));
+    const rows = shown().map(r => h('div', { class: 'item' }, h('div', {}, h('dt', {}, nameOf(r.p)), h('dd', {}, r.t)),
+      h('button', { type: 'button', class: 'edit', 'aria-label': nameOf(r.p) + ' badlein', on: { click: () => { s.edit = true; go(r.k + 1); } } }, 'Badlein')));
     msg = h('p', { class: 'msg' });
     const send = btn('Haan, bhej dijiye', 'main', () => submit(send));
     sheet.replaceChildren(
@@ -281,7 +304,7 @@
     } finally { clearTimeout(timer); }
   }
   async function share() {
-    const text = 'Mere jawab:\n' + shown().map(r => `${NAMES[r.p.id]}: ${r.t}`).join('\n');
+    const text = 'Mere jawab:\n' + shown().map(r => `${nameOf(r.p)}: ${r.t}`).join('\n');
     try {
       if (navigator.share) { await navigator.share({ text }); return; }
       await navigator.clipboard.writeText(text); say('Jawab copy ho gaye. Ab WhatsApp par paste kar dijiye.');
